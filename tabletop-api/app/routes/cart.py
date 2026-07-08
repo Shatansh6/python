@@ -1,6 +1,12 @@
 from fastapi import APIRouter, Depends
 
 from app.auth.dependencies import get_current_user
+from app.controllers.cart_controller import (
+    add_to_cart,
+    get_cart,
+    remove_from_cart
+)
+from app.schemas.cart import CartCreate
 
 router = APIRouter(
     prefix="/cart",
@@ -9,32 +15,26 @@ router = APIRouter(
 
 
 @router.post("/add")
-async def add_to_cart(
-    item: dict,
+async def add(
+    cart: CartCreate,
     current_user=Depends(get_current_user)
 ):
-    pass
+    return await add_to_cart(cart, current_user)
 
 
 @router.get("/")
-async def get_cart(
+async def get(
     current_user=Depends(get_current_user)
 ):
-    pass
+    return await get_cart(current_user)
 
 
-@router.put("/{cart_item_id}")
-async def update_cart_item(
-    cart_item_id: str,
-    quantity: int,
+@router.delete("/{cart_id}")
+async def delete(
+    cart_id: str,
     current_user=Depends(get_current_user)
 ):
-    pass
-
-
-@router.delete("/{cart_item_id}")
-async def remove_cart_item(
-    cart_item_id: str,
-    current_user=Depends(get_current_user)
-):
-    pass
+    return await remove_from_cart(
+        cart_id,
+        current_user
+    )

@@ -1,6 +1,16 @@
 from fastapi import APIRouter, Depends
 
 from app.auth.dependencies import require_admin
+from app.controllers.menu_controller import (
+    create_menu_item,
+    get_menu,
+    update_menu_item,
+    delete_menu_item,
+)
+from app.schemas.menu import (
+    MenuItemCreate,
+    MenuItemUpdate,
+)
 
 router = APIRouter(
     prefix="/menu",
@@ -9,35 +19,30 @@ router = APIRouter(
 
 
 @router.post("/")
-async def create_menu_item(
-    item: dict,
+async def create(
+    item: MenuItemCreate,
     admin=Depends(require_admin)
 ):
-    pass
+    return await create_menu_item(item)
 
 
 @router.get("/")
-async def get_menu():
-    pass
-
-
-@router.get("/{item_id}")
-async def get_menu_item(item_id: str):
-    pass
+async def get_all():
+    return await get_menu()
 
 
 @router.put("/{item_id}")
-async def update_menu_item(
+async def update(
     item_id: str,
-    item: dict,
+    item: MenuItemUpdate,
     admin=Depends(require_admin)
 ):
-    pass
+    return await update_menu_item(item_id, item)
 
 
 @router.delete("/{item_id}")
-async def delete_menu_item(
+async def delete(
     item_id: str,
     admin=Depends(require_admin)
 ):
-    pass
+    return await delete_menu_item(item_id)

@@ -7,8 +7,3 @@ class CategoryCreate(BaseModel):
 
 class CategoryUpdate(BaseModel):
     name: str
-
-
-class CategoryResponse(BaseModel):
-    id: str
-    name: str

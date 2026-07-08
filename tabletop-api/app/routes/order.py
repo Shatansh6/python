@@ -1,6 +1,11 @@
 from fastapi import APIRouter, Depends
 
 from app.auth.dependencies import get_current_user
+from app.controllers.order_controller import (
+    place_order,
+    get_orders,
+    get_order
+)
 
 router = APIRouter(
     prefix="/orders",
@@ -9,30 +14,25 @@ router = APIRouter(
 
 
 @router.post("/")
-async def place_order(
+async def create_order(
     current_user=Depends(get_current_user)
 ):
-    pass
+    return await place_order(current_user)
 
 
 @router.get("/")
-async def get_orders(
+async def get_all_orders(
     current_user=Depends(get_current_user)
 ):
-    pass
+    return await get_orders(current_user)
 
 
 @router.get("/{order_id}")
-async def get_order(
+async def get_single_order(
     order_id: str,
     current_user=Depends(get_current_user)
 ):
-    pass
-
-
-@router.patch("/{order_id}/cancel")
-async def cancel_order(
-    order_id: str,
-    current_user=Depends(get_current_user)
-):
-    pass
+    return await get_order(
+        order_id,
+        current_user
+    )
